@@ -1,0 +1,117 @@
+﻿<Window x:Class="Office_Expenses.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ИС Учёт внутриофисных расходов"
+        Height="800"
+        Width="1300"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA"
+        MinHeight="600" MinWidth="900">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая боковая панель -->
+        <Border Background="#2C3E50" Grid.Column="0">
+            <StackPanel Margin="0,20,0,20">
+                <TextBlock Text="Учёт Внутриофисных&#x0a;Расходов"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="20,20,20,50"
+                           TextAlignment="Left"/>
+
+                <Button Content="Новая заявка"
+                        Height="50"
+                        Margin="15,5"
+                        Background="#3498DB"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Command="{Binding ShowNewClaimCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        Padding="25,0,0,0">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <Button Content="Мои заявки"
+                        Height="50"
+                        Margin="15,5"
+                        Background="#3498DB"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Command="{Binding ShowMyClaimsCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        Padding="25,0,0,0">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#34495E"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Border Margin="20,60,20,20" Padding="15" Background="#34495E" CornerRadius="8">
+                    <StackPanel>
+                        <TextBlock Text="Познахирко Е.А."
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   FontSize="14"/>
+                        <TextBlock Text="Отдел: ИКИТ"
+                                   Foreground="#BDC3C7"
+                                   FontSize="12"
+                                   Margin="0,5,0,0"/>
+                        <TextBlock Text="Сотрудник"
+                                   Foreground="#3498DB"
+                                   FontSize="12"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Правая часть -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border Grid.Row="0" Background="White" Padding="30,20">
+                <TextBlock Text="{Binding HeaderText}"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="#2C3E50"/>
+            </Border>
+
+            <!-- Основное содержимое -->
+            <Border Grid.Row="1" Background="White" Margin="30,20,30,30" CornerRadius="12">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20" Opacity="0.1" ShadowDepth="2"/>
+                </Border.Effect>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ContentControl Content="{Binding CurrentView}"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

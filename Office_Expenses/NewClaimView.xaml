@@ -1,0 +1,100 @@
+﻿<UserControl x:Class="Office_Expenses.View.NewClaimView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="40" MaxWidth="700">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Заголовок -->
+                <RowDefinition Height="Auto"/>
+                <!-- Дата расхода -->
+                <RowDefinition Height="Auto"/>
+                <!-- Сумма -->
+                <RowDefinition Height="Auto"/>
+                <!-- Категория -->
+                <RowDefinition Height="Auto"/>
+                <!-- Описание -->
+                <RowDefinition Height="Auto"/>
+                <!-- Заголовок вложения -->
+                <RowDefinition Height="Auto"/>
+                <!-- Блок вложения -->
+                <RowDefinition Height="Auto"/>
+                <!-- Кнопки -->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Заголовок формы -->
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                       Text="Заполните данные о расходах"
+                       FontSize="20" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,30"/>
+
+            <!-- Дата расхода -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Дата расхода:" 
+                       VerticalAlignment="Center" Margin="0,0,0,15" Foreground="#555"/>
+            <DatePicker Grid.Row="1" Grid.Column="1" SelectedDate="{Binding ExpenseDate}" 
+                        Height="35" Margin="0,0,0,15"/>
+
+            <!-- Сумма -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Сумма (руб.):" 
+                       VerticalAlignment="Center" Margin="0,0,0,15" Foreground="#555"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding AmountText}" 
+                     Height="35" Margin="0,0,0,15" Padding="10"/>
+
+            <!-- Категория -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Категория:" 
+                       VerticalAlignment="Center" Margin="0,0,0,15" Foreground="#555"/>
+            <ComboBox Grid.Row="3" Grid.Column="1"
+                      ItemsSource="{Binding ExpenseTypes}"
+                      SelectedItem="{Binding SelectedExpenseType}"
+                      DisplayMemberPath="Name"
+                      Height="35" Margin="0,0,0,15"/>
+
+            <!-- Описание -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Описание:" 
+                       VerticalAlignment="Top" Margin="0,8,0,15" Foreground="#555"/>
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Description}" 
+                     Height="80" Margin="0,0,0,15"
+                     TextWrapping="Wrap" AcceptsReturn="True" Padding="10"/>
+
+            <!-- Прикрепить документ -->
+            <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Text="Прикрепить документ (чек, скан):"
+                       FontWeight="Bold" FontSize="16" Foreground="#2C3E50" Margin="0,20,0,10"/>
+
+            <Border Grid.Row="6" Grid.ColumnSpan="2" BorderBrush="#3498DB" BorderThickness="2"
+                    Background="#F9FDFF" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <Button Content="Выбрать файл"
+                            Width="150" Height="35"
+                            Background="#3498DB" Foreground="White"
+                            Command="{Binding AttachFileCommand}"/>
+                    <TextBlock Text="{Binding AttachedFileName}" Margin="0,10,0,5" FontWeight="SemiBold"/>
+                    <Button Content="Удалить файл"
+                            Width="100" Height="25"
+                            Background="#E74C3C" Foreground="White"
+                            Command="{Binding RemoveAttachmentCommand}"
+                            Visibility="{Binding HasAttachment, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,20,0,0">
+                <Button Content="📤 Подать заявку"
+                        Height="45" Width="180"
+                        Background="#3498DB" Foreground="White"
+                        FontSize="16" FontWeight="Bold"
+                        BorderThickness="0"
+                        Command="{Binding SubmitClaimCommand}"
+                        IsEnabled="{Binding CanSubmitClaim}" />
+
+                <Button Content="Очистить форму"
+                        Width="150" Height="45"
+                        Background="#95A5A6" Foreground="White"
+                        Margin="20,0,0,0"
+                        Command="{Binding ClearFormCommand}"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
